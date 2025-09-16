@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить пользователя</title>
+    <style>
+        .error { color: red; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"] { padding: 8px; width: 300px; }
+        button { padding: 10px 15px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        .cancel-link { padding: 8px 15px; background-color: #666; color: white; text-decoration: none; display: inline-block; margin-left: 10px; }
+    </style>
+</head>
+<body>
+<h1>Добавить нового пользователя</h1>
+
+<form th:action="@{/users/create}" th:object="${person}" method="post">
+    <div class="form-group">
+        <label for="name">Имя:</label>
+        <input type="text" id="name" th:field="*{name}">
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="surname">Фамилия:</label>
+        <input type="text" id="surname" th:field="*{surname}">
+        <span th:if="${#fields.hasErrors('surname')}" th:errors="*{surname}" class="error"></span>
+    </div>
+
+    <div>
+        <button type="submit">Сохранить</button>
+        <a th:href="@{/users}" class="cancel-link">Отмена</a>
+    </div>
+</form>
+</body>
+</html>

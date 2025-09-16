@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Просмотр пользователя</title>
+    <style>
+        .user-info { margin: 20px 0; }
+        .user-info p { margin: 10px 0; }
+        .back-link { display: inline-block; margin-top: 20px; padding: 8px 15px;
+            background-color: #666; color: white; text-decoration: none; }
+    </style>
+</head>
+<body>
+<h1>Просмотр пользователя</h1>
+
+<div th:if="${person}" class="user-info">
+    <p><strong>ID:</strong> <span th:text="${person.id}"></span></p>
+    <p><strong>Имя:</strong> <span th:text="${person.name}"></span></p>
+    <p><strong>Фамилия:</strong> <span th:text="${person.surname}"></span></p>
+</div>
+
+<a th:href="@{/users}" class="back-link">Вернуться к списку</a>
+</body>
+</html>
